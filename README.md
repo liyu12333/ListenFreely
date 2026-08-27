@@ -47,3 +47,29 @@ void PlaylistManager::next()
     }
     emit currentIndexChanged(currentIdx);
 }
+2️⃣ 元数据解析与封面获取
+使用 QMediaMetaData 枚举键提取歌曲信息，兼容多种音频格式：
+QMediaMetaData meta = player->metaData();
+QVariant title = meta.value(QMediaMetaData::Title);
+QVariant author = meta.value(QMediaMetaData::Author);
+QVariant cover = meta.value(QMediaMetaData::ThumbnailImage);
+
+3️⃣ 无边框窗口与自定义拖拽
+通过 Qt::FramelessWindowHint 实现无边框窗口，手动实现鼠标拖拽移动：
+void music::mousePressEvent(QMouseEvent *event) {
+    if (event->button() == Qt::LeftButton) {
+        dragPosition = event->globalPos() - geometry().topLeft();
+    }
+}
+
+void music::mouseMoveEvent(QMouseEvent *event) {
+    if (event->buttons() == Qt::LeftButton) {
+        move(event->globalPos() - dragPosition);
+    }
+}
+4️⃣ 歌曲去重与数据库持久化
+使用 QSet 存储已加载的歌曲路径，实现 O(1) 时间复杂度的去重检测：
+if (musicPaths.contains(localPath)) {
+    continue;  // 歌曲已存在，跳过加载
+}
+musicPaths.insert(localPath);
