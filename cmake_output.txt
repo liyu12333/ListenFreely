@@ -1,0 +1,17 @@
+-- Configuring done (0.4s)
+CMake Error at D:/ruanjian/qt/6.8.3/mingw_64/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:2212 (target_sources):
+  Cannot find source file:
+
+    D:/ruanjian/project/ListenFreely/A1/Single
+
+  Tried extensions .c .C .c++ .cc .cpp .cxx .cu .mpp .m .M .mm .ixx .cppm
+  .ccm .cxxm .c++m .h .hh .h++ .hm .hpp .hxx .in .txx .f .F .for .f77 .f90
+  .f95 .f03 .hip .ispc
+Call Stack (most recent call first):
+  D:/ruanjian/qt/6.8.3/mingw_64/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:817 (_qt_internal_expose_deferred_files_to_ide)
+  D:/ruanjian/qt/6.8.3/mingw_64/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:861:EVAL:1 (qt6_finalize_target)
+  CMakeLists.txt:DEFERRED
+
+
+-- Generating done (0.4s)
+CMake Generate step failed.  Build files cannot be regenerated correctly.
